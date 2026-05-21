@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英雄图鉴 - 王者荣耀攻略</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">👑</span>
+                <h1>王者荣耀攻略站</h1>
+            </div>
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="heroes.html" class="active">英雄图鉴</a>
+                <a href="teams.html">阵容推荐</a>
+                <a href="items.html">装备大全</a>
+                <a href="skills.html">召唤师技能</a>
+                <a href="meta.html">版本梯度</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-hero">
+            <h2>🏰 英雄图鉴</h2>
+            <p>全英雄出装铭文攻略</p>
+        </div>
+
+        <!-- 筛选栏 -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="战士">⚔️ 战士</button>
+            <button class="filter-btn" data-filter="刺客">🗡️ 刺客</button>
+            <button class="filter-btn" data-filter="法师">🔮 法师</button>
+            <button class="filter-btn" data-filter="坦克">🛡️ 坦克</button>
+            <button class="filter-btn" data-filter="射手">🏹 射手</button>
+            <button class="filter-btn" data-filter="辅助">💚 辅助</button>
+        </div>
+
+        <!-- 搜索 -->
+        <div class="search-box" style="margin:1rem 0;">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="heroSearch" placeholder="搜索英雄名称..." autocomplete="off">
+        </div>
+
+        <!-- 英雄列表 -->
+        <div class="heroes-grid" id="heroesGrid" style="margin-top:1rem;">
+            <!-- 由 JS 动态渲染 -->
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>王者荣耀攻略站 &copy; 2026 | 数据仅供参考，以游戏内为准</p>
+        </div>
+    </footer>
+
+    <!-- 英雄详情弹窗 -->
+    <div id="heroModal" class="modal">
+        <!-- 动态内容 -->
+    </div>
+
+    <script src="js/heroes.js"></script>
+    <script>
+        let currentFilter = 'all';
+
+        // 筛选功能
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderHeroes();
+            });
+        });
+
+        // 搜索功能
+        document.getElementById('heroSearch').addEventListener('input', (e) => {
+            renderHeroes(e.target.value);
+        });
+
+        // 渲染英雄列表
+        function renderHeroes(searchQuery = '') {
+            const grid = document.getElementById('heroesGrid');
+            let filtered = HEROES;
+
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(h => h.role === currentFilter);
+            }
+
+            if (searchQuery.trim()) {
+                const q = searchQuery.toLowerCase();
+                filtered = filtered.filter(h => h.name.includes(q) || h.tags.some(t => t.includes(q)));
+            }
+
+            grid.innerHTML = filtered.map(h => `
+                <div class="hero-card" onclick="showHeroDetail(${h.id})">
+                    <div class="hero-img" style="background:linear-gradient(135deg,var(--accent),var(--secondary))">
+                        <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;">
+                            ${getRoleEmoji(h.role)}
+                        </div>
+                    </div>
+                    <div class="hero-info">
+                        <div class="hero-name">${h.name}</div>
+                        <div class="hero-role">${h.role} · ${h.diff}</div>
+                        <div class="hero-tips">${h.tips}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 英雄详情弹窗
+        function showHeroDetail(heroId) {
+            const hero = HEROES.find(h => h.id === heroId);
+            if (!hero) return;
+
+            const build = getHeroBuild(hero.name);
+            const modal = document.getElementById('heroModal');
+
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <button class="modal-close" onclick="closeModal()">×</button>
+                    <div class="modal-header">
+                        <div style="background:linear-gradient(135deg,var(--accent),var(--secondary));width:120px;height:120px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:4rem;">
+                            ${getRoleEmoji(hero.role)}
+                        </div>
+                        <div class="modal-hero-info">
+                            <h2>${hero.name}</h2>
+                            <div class="modal-role">${hero.role} · 难度 ${hero.diff}</div>
+                            <div class="modal-tags">
+                                ${hero.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-body">
+                        <div class="build-section">
+                            <h4>⚔️ 推荐出装</h4>
+                            <div class="build-items">
+                                ${build.build.map(item => `<div class="build-item"><span>🛡️</span>${item}</div>`).join('')}
+                            </div>
+                        </div>
+                        <div class="build-section">
+                            <h4>📜 铭文推荐</h4>
+                            <div class="mingwen">
+                                <div class="mingwen-type">红色：<span>${build.mingwen.red.join(' ')}</span></div>
+                                <div class="mingwen-type">蓝色：<span>${build.mingwen.blue.join(' ')}</span></div>
+                            </div>
+                        </div>
+                        <div class="build-section">
+                            <h4>💡 使用技巧</h4>
+                            <div class="tips-box">
+                                <ul>
+                                    <li>${build.tips}</li>
+                                    <li>当前胜率：<strong style="color:var(--gold)">${hero.winRate}</strong> | 推荐指数：${hero.diff}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('heroModal').classList.remove('active');
+        }
+
+        function getRoleEmoji(role) {
+            const map = { '战士': '⚔️', '刺客': '🗡️', '法师': '🔮', '坦克': '🛡️', '射手': '🏹', '辅助': '💚' };
+            return map[role] || '👤';
+        }
+
+        // ESC 关闭弹窗
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        document.getElementById('heroModal').addEventListener('click', (e) => {
+            if (e.target.id === 'heroModal') closeModal();
+        });
+
+        // 初始化
+        renderHeroes();
+    </script>
+</body>
+</html>

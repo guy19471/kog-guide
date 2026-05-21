@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王者荣耀攻略 - KOG Guide</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">👑</span>
+                <h1>王者荣耀攻略站</h1>
+            </div>
+            <nav>
+                <a href="index.html" class="active">首页</a>
+                <a href="heroes.html">英雄图鉴</a>
+                <a href="teams.html">阵容推荐</a>
+                <a href="items.html">装备大全</a>
+                <a href="skills.html">召唤师技能</a>
+                <a href="meta.html">版本梯度</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 搜索栏 -->
+        <section class="search-section">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="搜索英雄、装备、攻略..." autocomplete="off">
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </section>
+
+        <!-- 快捷入口 -->
+        <section class="quick-access">
+            <div class="quick-card" onclick="location.href='heroes.html'">
+                <div class="quick-icon">🏰</div>
+                <div class="quick-text">
+                    <strong>英雄图鉴</strong>
+                    <span>全英雄出装铭文</span>
+                </div>
+            </div>
+            <div class="quick-card" onclick="location.href='teams.html'">
+                <div class="quick-icon">⚔️</div>
+                <div class="quick-text">
+                    <strong>阵容推荐</strong>
+                    <span>版本强势组合</span>
+                </div>
+            </div>
+            <div class="quick-card" onclick="location.href='meta.html'">
+                <div class="quick-icon">📊</div>
+                <div class="quick-text">
+                    <strong>版本梯度</strong>
+                    <span>T0/T1英雄排行</span>
+                </div>
+            </div>
+            <div class="quick-card" onclick="location.href='items.html'">
+                <div class="quick-icon">🛡️</div>
+                <div class="quick-text">
+                    <strong>装备大全</strong>
+                    <span>装备模拟器</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 职业分类 -->
+        <section class="roles-section">
+            <h2 class="section-title">按职业查找</h2>
+            <div class="roles-grid">
+                <a href="heroes.html?role=战士" class="role-card">
+                    <span class="role-icon">⚔️</span>
+                    <span class="role-name">战士</span>
+                    <span class="role-count" id="fighter-count">加载中...</span>
+                </a>
+                <a href="heroes.html?role=刺客" class="role-card">
+                    <span class="role-icon">🗡️</span>
+                    <span class="role-name">刺客</span>
+                    <span class="role-count" id="assassin-count">加载中...</span>
+                </a>
+                <a href="heroes.html?role=法师" class="role-card">
+                    <span class="role-icon">🔮</span>
+                    <span class="role-name">法师</span>
+                    <span class="role-count" id="mage-count">加载中...</span>
+                </a>
+                <a href="heroes.html?role=坦克" class="role-card">
+                    <span class="role-icon">🛡️</span>
+                    <span class="role-name">坦克</span>
+                    <span class="role-count" id="tank-count">加载中...</span>
+                </a>
+                <a href="heroes.html?role=射手" class="role-card">
+                    <span class="role-icon">🏹</span>
+                    <span class="role-name">射手</span>
+                    <span class="role-count" id="marksman-count">加载中...</span>
+                </a>
+                <a href="heroes.html?role=辅助" class="role-card">
+                    <span class="role-icon">💚</span>
+                    <span class="role-name">辅助</span>
+                    <span class="role-count" id="support-count">加载中...</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 热门英雄 -->
+        <section class="hot-heroes">
+            <h2 class="section-title">🔥 热门英雄</h2>
+            <div class="heroes-grid" id="hotHeroesGrid">
+                <!-- 由 JS 动态加载 -->
+            </div>
+        </section>
+
+        <!-- 攻略文章 -->
+        <section class="articles-section">
+            <h2 class="section-title">📖 最新攻略</h2>
+            <div class="articles-list" id="articlesList">
+                <div class="article-card">
+                    <div class="article-tag">攻略</div>
+                    <h3>S39赛季野王养成指南</h3>
+                    <p>打野节奏把控、资源控制、团战切入时机全面解析</p>
+                    <div class="article-meta">
+                        <span>👤 王者导师</span>
+                        <span>📅 2026-05-21</span>
+                        <span>👁️ 12.3万阅读</span>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-tag">教学</div>
+                    <h3>双边路对线技巧大全</h3>
+                    <p>上单抗压、射手走位、辅助开局站位策略</p>
+                    <div class="article-meta">
+                        <span>👤 峡谷分析师</span>
+                        <span>📅 2026-05-20</span>
+                        <span>👁️ 8.7万阅读</span>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-tag">阵容</div>
+                    <h3>5月强势阵容推荐</h3>
+                    <p>根据S39赛季数据统计，推荐上分首选组合</p>
+                    <div class="article-meta">
+                        <span>👤 数据帝</span>
+                        <span>📅 2026-05-19</span>
+                        <span>👁️ 15.2万阅读</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 段位说明 -->
+        <section class="rank-section">
+            <h2 class="section-title">🎯 段位等级</h2>
+            <div class="rank-grid">
+                <div class="rank-item" data-rank="倔强青铜">
+                    <span class="rank-badge" style="background:#8B7355">青铜</span>
+                </div>
+                <div class="rank-item" data-rank="秩序白银">
+                    <span class="rank-badge" style="background:#9CA3AF">白银</span>
+                </div>
+                <div class="rank-item" data-rank="荣耀黄金">
+                    <span class="rank-badge" style="background:#D4AF37">黄金</span>
+                </div>
+                <div class="rank-item" data-rank="尊贵铂金">
+                    <span class="rank-badge" style="background:#8E7CC3">铂金</span>
+                </div>
+                <div class="rank-item" data-rank="永恒钻石">
+                    <span class="rank-badge" style="background:#4A90D9">钻石</span>
+                </div>
+                <div class="rank-item" data-rank="至尊星耀">
+                    <span class="rank-badge" style="background:#9B59B6">星耀</span>
+                </div>
+                <div class="rank-item" data-rank="最强王者">
+                    <span class="rank-badge" style="background:#E74C3C">王者</span>
+                </div>
+                <div class="rank-item" data-rank="荣耀王者">
+                    <span class="rank-badge" style="background:#E74C3C">荣耀</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>王者荣耀攻略站 &copy; 2026 | 数据仅供参考，以游戏内为准</p>
+            <p class="footer-note">本工具不提供任何游戏内购买或充值服务</p>
+        </div>
+    </footer>
+
+    <script src="js/heroes.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
